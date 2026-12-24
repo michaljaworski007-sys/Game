@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131020">
+<title>Pub Crawl — Sibling Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#100e18;--panel:#1b1728;--line:#393047;--fg:#fff5e5;--muted:#b7aabb;--gold:#ffbf65;--purple:#c7a2ff;--green:#99e6b6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#422340 0,transparent 45%),radial-gradient(ellipse at 90% 45%,#202844 0,transparent 48%),var(--bg);color:var(--fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}button,input{font:inherit}button{cursor:pointer;min-height:48px;touch-action:manipulation;border:0;border-radius:14px;font-weight:800}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.55;cursor:default}main{max-width:570px;margin:auto;padding:20px 18px max(30px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{font-weight:900;letter-spacing:.13em;font-size:12px;color:var(--gold)}.label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}.mini{font-size:12px;color:var(--muted)}.hero{position:relative;overflow:hidden;padding:32px 22px 24px;border:1px solid #71534d;border-radius:26px;background:radial-gradient(ellipse at 95% 0%,#764238 0,transparent 60%),linear-gradient(145deg,#322137,#211827);box-shadow:0 12px 40px #0005}.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:210px;height:210px;border:1px dashed #ffbf6544;border-radius:50%;pointer-events:none}.hero h1{font-size:clamp(44px,11vw,70px);font-weight:1000;line-height:.9;letter-spacing:-.07em;margin:15px 0;color:#ffe1a3;text-shadow:0 0 25px #ff9a4735}.hero h1 span{display:block;color:#fff4e6}.hero p{max-width:320px;font-size:15px;color:#e5ccce;margin:12px 0 0}.ticket{display:inline-block;padding:6px 10px;border:1px solid #c99f77;border-radius:6px;color:#ffe0a6;font-size:11px;letter-spacing:.14em;font-weight:900;transform:rotate(-3deg)}.categories{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.category{background:#ffffff08;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:13px;font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:20px;margin-top:16px;box-shadow:0 12px 35px #0003}.primary{background:var(--gold);color:#2c1b19;box-shadow:0 4px 0 #9c6030,0 8px 22px #ffb84b22;width:100%;padding:13px 15px}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #9c6030}.secondary{border:1px solid #6d587c;background:#32263e;color:#ffe7ff;padding:11px 15px;width:100%}.quiet{background:transparent;color:var(--muted);padding:10px 12px;font-size:13px;border:1px solid var(--line)}.textbtn{min-height:36px;border:0;background:transparent;color:var(--muted);font-size:13px;padding:6px 8px}.actions{display:grid;gap:10px;margin-top:18px}.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:9px}.note{font-size:12px;color:var(--muted);margin:14px 0 0}.scoreline{display:flex;align-items:center;justify-content:space-between;gap:14px}.xp{font-size:32px;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-.04em}.xp small{font-size:12px;letter-spacing:0;color:var(--muted)}.route{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:17px}.stop{position:relative;text-align:center;border:1px solid var(--line);border-radius:11px;background:#100e18;padding:8px 0;color:#766a87;font-size:11px;font-weight:700}.stop strong{display:block;font-size:19px;line-height:1.25}.stop.current{border-color:var(--gold);color:var(--gold);background:#493124;box-shadow:0 0 13px #ffbf6526}.stop.done{border-color:#426b58;color:var(--green);background:#20352e}.stop.skipped{color:#d8b8ba;border-color:#78575b}.progress{height:5px;border-radius:10px;background:#3a3047;overflow:hidden;margin-top:15px}.progress div{background:linear-gradient(90deg,#ffbf65,#df88be);height:100%;transition:width .5s ease}.stagehead{display:flex;align-items:center;justify-content:space-between;gap:8px}.difficulty{font-size:13px;color:var(--gold);white-space:nowrap}.challenge{position:relative;text-align:center;padding:25px 20px 22px;overflow:hidden;border-color:#786143;background:radial-gradient(ellipse at 50% 0%,#533d4144,transparent 80%),var(--panel)}.challenge h2{font-size:31px;letter-spacing:-.045em;line-height:1.07;margin:12px 0}.challenge p{font-size:16px;margin:10px 0;color:#e9dfed}.challenge .note{font-size:12px;color:var(--muted)}.bigicon{font-size:58px;line-height:1.1;margin:13px auto 10px}.points{color:var(--gold);font-size:13px;font-weight:900;background:#ffbf6518;border:1px solid #ffbf6544;border-radius:20px;display:inline-block;padding:4px 12px}.cat{display:inline-block;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.mystery{border:1px dashed #8b6c8c;border-radius:18px;margin:16px auto;width:106px;height:126px;display:grid;place-items:center;font-size:64px;color:var(--gold);background:repeating-linear-gradient(45deg,#251d36,#251d36 11px,#322442 11px,#322442 22px);transform:rotate(-6deg);box-shadow:7px 8px 0 #0c0a1466;animation:float 3s ease-in-out infinite}.reveal{animation:reveal .45s cubic-bezier(.2,.8,.2,1) both}.rolling{animation:shake .52s ease-in-out}.bonus{border-color:#7757a0;text-align:left;background:linear-gradient(125deg,#332444,#20182d)}.bonus h3{margin:5px 0;font-size:22px;line-height:1.1}.bonus p{color:#e6d9f0;font-size:14px;margin:10px 0}.check{color:var(--green);font-weight:800;font-size:15px}.result{text-align:center}.result h2{font-size:35px;line-height:1.05;margin:10px 0;letter-spacing:-.04em}.result .xp{font-size:66px;margin:15px 0}.history{list-style:none;padding:0;margin:13px 0 0;text-align:left}.history li{display:flex;gap:12px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.history li:last-child{border:0}.history b{white-space:nowrap;color:var(--gold)}details{margin-top:15px}summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:700}.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.confetti i{position:absolute;top:-15px;width:8px;height:14px;background:var(--c);animation:fall var(--d) ease-in forwards;left:var(--x);transform:rotate(var(--r))}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#b4edc8;color:#103322;font-weight:900;padding:12px 20px;border-radius:99px;z-index:10;box-shadow:0 8px 35px #0008;white-space:nowrap;font-size:14px}.foot{text-align:center;font-size:11px;color:#a89bb4;margin-top:22px} @keyframes reveal{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}@keyframes float{50%{transform:rotate(5deg) translateY(-5px)}}@keyframes shake{20%,60%{transform:rotate(12deg) scale(1.05)}40%,80%{transform:rotate(-12deg)}}@keyframes fall{to{transform:translateY(110vh) rotate(680deg);opacity:0}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@media(max-width:350px){main{padding:14px 10px}.panel{padding:15px}.hero{padding:25px 15px}.challenge h2{font-size:27px}}
+</style>
+</head>
+<body><main><header><div class="brand">✦ NIGHT OUT / SIBLING EDITION</div><button id="restart" class="textbtn" hidden>↻ Od nowa</button></header><div id="app"></div><footer class="foot">Dobra zabawa, zero presji. Wracajcie bezpiecznie. ♡</footer></main><div id="fx" class="confetti" aria-hidden="true"></div>
+<script>
+"use strict";
+const categories={
+fun:{name:"Śmieszne",icon:"😂",tasks:[
+["Reporter na żywo","Każde z was przez 20 sekund relacjonuje dzisiejszy wieczór, jakby prowadziło wiadomości na żywo."],
+["Reklama roku","Sprzedajcie sobie nawzajem najbardziej zwyczajny przedmiot ze stolika, jakby był wynalazkiem stulecia."],
+["Bez śmiechu","Przez 30 sekund rozśmieszajcie się nawzajem samymi minami. Kto pierwszy parsknie, przegrywa."],
+["Film sensacyjny","Wymyślcie najbardziej dramatyczny tytuł filmu o dzisiejszym wyjściu i odegrajcie jego zwiastun."],
+["Nieme kalambury","Każde pokazuje zwierzę bez dźwięku. Drugie musi je odgadnąć."],
+["Okładka albumu","Zróbcie sobie wspólne zdjęcie pozując jak gwiazdy rocka na okładkę albumu."]]},
+drink:{name:"Toasty i drinki",icon:"🍹",tasks:[
+["Toast absurdu","Wymyślcie wspólnie toast na cześć czegoś kompletnie absurdalnego, np. zaginionej skarpetki. Wystarczy unieść dowolny napój."],
+["Koktajl rodzeństwa","Wymyślcie nazwę i skład swojego autorskiego drinka albo mocktaila. Dodatkowo wymyślcie jego slogan reklamowy."],
+["Sommelier z przypadku","Opiszcie zapach, kolor i wygląd swojego aktualnego napoju jak profesjonaliści w niezwykle ekskluzywnej restauracji."],
+["Toast dla ciebie","Każde wygłasza krótki, zabawny i jednocześnie miły toast na cześć drugiego."],
+["Menu z kosmosu","Wybierzcie z menu napój, który najlepiej pasuje do charakteru drugiej osoby. Uzasadnijcie wybór; nie musicie go zamawiać."],
+["Król mocktaili","Wymyślcie najlepszy bezalkoholowy napój inspirowany waszym dzieciństwem i nazwijcie go."]]},
+social:{name:"Towarzyskie",icon:"😈",tasks:[
+["Lokalna legenda","Zapytajcie chętną osobę o najciekawszą historię związaną z tym pubem lub okolicą."],
+["Nowe pseudonimy","Poproście chętną osobę o wymyślenie wam dwóch pseudonimów na dzisiejszy wieczór."],
+["Lokalny słownik","Znajdźcie kogoś, kto nauczy was lokalnego powiedzonka i wyjaśni jego znaczenie."],
+["Sędzia specjalny","Niech chętna osoba wymyśli wam jedno zupełnie niewinne pytanie quizowe. Odpowiedzcie niezależnie."],
+["Wielkie komplementy","Powiedzcie komuś szczery, sympatyczny komplement bez oczekiwania reakcji. Każde z was wybiera swój."],
+["Wspólny werdykt","Poproście chętną osobę o wybór lepszego z dwóch wymyślonych przez was tytułów filmu o rodzeństwie."]]},
+siblings:{name:"Rodzeństwo",icon:"👯",tasks:[
+["Kto bardziej?","Na trzy odpowiedzcie jednocześnie, wskazując siebie lub drugą osobę: kto jest większym dramatykiem, spóźnialskim i spontanicznym podróżnikiem?"],
+["Telepatia","Na trzy powiedzcie równocześnie nazwę ulubionej przekąski z dzieciństwa. Potem film i wspólne wspomnienie."],
+["Rodzinny roast","Każde ma wymyślić jeden lekki, życzliwy roast drugiej osoby. Bez tematów, które mogą zaboleć."],
+["Archiwum rodzinne","Opowiedzcie sobie po jednej zabawnej historii z dzieciństwa i wybierzcie tę, która zasługuje na serial."],
+["Zamiana ról","Przez 30 sekund każde odgrywa drugą osobę podczas przygotowywania się do wyjścia."],
+["Test pamięci","Zadajcie sobie po trzy pytania o ulubione rzeczy, wspomnienia i dziwne nawyki. Porównajcie odpowiedzi i wyłońcie zwycięzcę."]]}
+};
+const bonuses=[
+["Okładka nocy","Zróbcie sobie wspólne zdjęcie w stylu plakatu filmowego."],
+["Tajny handshake","Wymyślcie własne powitanie i wykonajcie je dwa razy."],
+["Nagroda wieczoru","Nadajcie sobie nawzajem najbardziej absurdalne, ale miłe nagrody."],
+["Złote wspomnienie","Zapiszcie jedno zdanie, które będzie waszym cytatem z dzisiejszej nocy."],
+["Mistrz kalamburów","Pokażcie po jednym filmie bez używania słów i odgadnijcie tytuły."],
+["Historie na jutro","Wymyślcie po jednym alternatywnym zakończeniu dzisiejszego wieczoru."],
+["Tajna misja","Wymyślcie wspólnie trzy hasła na opis dzisiejszej przygody."],
+["Szczery moment","Każde mówi drugiej osobie jedną rzecz, za którą ją naprawdę lubi."],
+["Pubowy herb","Zaprojektujcie na serwetce lub w notatkach herb waszej drużyny."],
+["Mini quiz","Każde wymyśla jedno pytanie z wiedzy ogólnej, drugie próbuje odpowiedzieć."] ];
+const stages=["Rozgrzewka","Pierwsze wyzwanie","Rozkręcamy się","Tryb chaos","Prawie legendy","Wielki finał"];
+const weights=[15,20,20,25,25,30], bonusPoints=10;
+const key="pub-crawl-sibling-pl-v1";
+const app=document.querySelector("#app"),restart=document.querySelector("#restart");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fresh(){const cats=shuffle(Object.keys(categories));return {v:1,started:false,stage:0,rounds:[...cats,...shuffle(Object.keys(categories)).slice(0,2)].map(cat=>({cat,task:null,used:[],status:null,bonus:null,bonusStatus:null})),usedBonuses:[]}}
+let state=fresh();try{const s=JSON.parse(localStorage.getItem(key));if(s&&s.v===1&&Array.isArray(s.rounds)&&s.rounds.length===6&&Number.isInteger(s.stage)&&s.stage>=0&&s.stage<=6)state=s}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function xp(){return state.rounds.reduce((sum,r,i)=>sum+(r.status==="done"?weights[i]:0)+(r.bonusStatus==="done"?bonusPoints:0),0)}
+const max=weights.reduce((a,b)=>a+b,0)+6*bonusPoints;
+function completed(){return state.rounds.filter(r=>r.status==="done").length}
+function route(){return '<section class="panel"><div class="scoreline"><div><div class="label">Wasza trasa</div><strong>'+Math.min(state.stage+1,6)+' / 6 pubów</strong></div><div class="xp" aria-label="Punkty doświadczenia">'+xp()+' <small>XP</small></div></div><div class="route">'+state.rounds.map((r,i)=>'<div class="stop '+(r.status==="done"?'done':r.status==="skip"?'skipped':i===state.stage?'current':'')+'"><strong>'+(r.status==="done"?'✓':r.status==="skip"?'–':i===state.stage?'◆':'🔒')+'</strong>Pub '+(i+1)+'</div>').join("")+'</div><div class="progress" role="progressbar" aria-label="Punkty" aria-valuenow="'+xp()+'" aria-valuemax="'+max+'"><div style="width:'+100*xp()/max+'%"></div></div></section>'}
+function render(){
+restart.hidden=!state.started;
+if(!state.started){
+app.innerHTML='<section class="hero reveal"><span class="ticket">ADMIT TWO / 6 STOPS</span><h1>PUB<span>CRAWL.</span></h1><div class="label" style="color:#ffbf65">Sibling challenge</div><p>Sześć pubów. Dwie osoby. Losowe misje i historie, których nie zapomnicie.</p></section><div class="categories">'+Object.values(categories).map(c=>'<div class="category">'+c.icon+' '+c.name+'</div>').join('')+'</div><section class="panel"><div class="scoreline"><div><div class="label">Tryb gry</div><strong>Wspólna drużyna</strong></div><div class="xp">'+max+' <small>XP max</small></div></div><div class="actions"><button class="primary" data-act="start">Zaczynamy! →</button></div><p class="note">W każdym pubie odkrywacie jedną losową misję i możecie wykonać bonus. Napój dowolny, także woda. Obce osoby tylko za zgodą; każde zadanie można zmienić albo pominąć.</p></section>';return}
+if(state.stage===6){
+const total=xp(),rank=total>=max*.9?"Legendy pubów":total>=max*.65?"Mistrzowie chaosu":total>=max*.35?"Ekipa do zadań specjalnych":"Duet na własnych zasadach";
+app.innerHTML=route()+'<section class="panel result reveal"><div class="bigicon">🏆</div><div class="label">Koniec trasy</div><h2>'+rank+'!</h2><div class="xp">'+total+' <small>/ '+max+' XP</small></div><p>Misje: '+completed()+' / 6 · Bonusy: '+state.rounds.filter(r=>r.bonusStatus==='done').length+' / 6</p><ul class="history">'+state.rounds.map((r,i)=>'<li><span>Pub '+(i+1)+' · '+(r.task===null?'Pominięto':categories[r.cat].tasks[r.task][0])+'</span><b>+'+((r.status==='done'?weights[i]:0)+(r.bonusStatus==='done'?bonusPoints:0))+' XP</b></li>').join('')+'</ul><div class="actions"><button class="primary" data-act="share">Udostępnij wynik ↗</button><button class="secondary" data-act="reset">Zagrajcie jeszcze raz</button></div><p class="note">Najważniejsze, że spędziliście czas razem. 🫶</p></section>';return}
+const r=state.rounds[state.stage],c=categories[r.cat],level=["★☆☆","★☆☆","★★☆","★★☆","★★★","★★★"][state.stage],n=state.stage+1;
+let html=route()+'<section class="panel challenge reveal" id="challenge"><div class="stagehead"><div class="label">Pub '+n+' · '+stages[state.stage]+'</div><span class="difficulty" aria-label="Poziom trudności">'+level+'</span></div>';
+if(r.task===null){
+html+='<div class="mystery" id="mystery">?</div><h2>Misja ukryta</h2><p>Jesteście już w pubie? Czas odkryć zadanie.</p><span class="points">+'+weights[state.stage]+' XP</span><div class="actions"><button class="primary" data-act="draw">🎲 Losuj wyzwanie</button><button class="textbtn" data-act="skip">Pomiń ten pub</button></div>';
+}else{const task=c.tasks[r.task]; html+='<div class="bigicon">'+c.icon+'</div><span class="cat">'+c.name+'</span><h2>'+task[0]+'</h2><p>'+task[1]+'</p><span class="points">+'+weights[state.stage]+' XP</span>';
+if(r.status===null)html+='<div class="actions"><button class="primary" data-act="done">✓ Wykonane!</button><div class="twobtn"><button class="secondary" data-act="reroll">↻ Inna misja</button><button class="quiet" data-act="skip">Pomiń</button></div></div>';
+else html+='<p class="check">'+(r.status==="done"?'✓ Misja zaliczona!':'Misja pominięta — bez presji.')+'</p>';
+if(c===categories.social&&r.status===null)html+='<p class="note">Tylko za zgodą. Jeśli ktoś nie ma ochoty, zmieńcie misję.</p>'}
+html+='</section>';
+if(r.status!==null){
+html+='<section class="panel bonus reveal"><div class="stagehead"><div class="label" style="color:#d9b7ff">✦ Tajny bonus</div><span class="points">+10 XP</span></div>';
+if(r.bonus===null&&r.bonusStatus===null)html+='<h3>Dodatkowe wyzwanie?</h3><div class="actions"><button class="secondary" data-act="bonus">Odkryj bonus ✨</button></div>';
+else if(r.bonus!==null){html+='<h3>'+bonuses[r.bonus][0]+'</h3><p>'+bonuses[r.bonus][1]+'</p>';if(r.bonusStatus===null)html+='<div class="actions"><div class="twobtn"><button class="secondary" data-act="bonusDone">✓ Zrobione</button><button class="quiet" data-act="bonusSkip">Pomiń</button></div></div>';else html+='<p class="check">'+(r.bonusStatus==="done"?'✓ Bonus zaliczony!':'Bonus pominięty.')+'</p>'}
+html+='</section><div class="actions"><button class="primary" data-act="next">'+(n===6?'Zobacz wielki finał 🏆':'Następny pub →')+'</button></div>'}
+html+='<details><summary>Jak gramy?</summary><p class="note">Zadania są losowe i nie trzeba pić alkoholu, żeby zdobyć punkty. Każdą misję można zmienić lub pominąć. Nie przeszkadzajcie innym gościom. Postęp jest zapisywany w tej przeglądarce.</p></details>';app.innerHTML=html
+}
+function draw(r,change=false){
+if(change&&Math.random()<.42){r.cat=shuffle(Object.keys(categories).filter(k=>k!==r.cat))[0]}
+let used=(r.used||[]).filter(v=>v.startsWith(r.cat+':')).map(v=>Number(v.split(':')[1]));
+let choices=categories[r.cat].tasks.map((_,i)=>i).filter(i=>!used.includes(i));
+if(!choices.length){r.used=r.used.filter(v=>!v.startsWith(r.cat+':'));choices=categories[r.cat].tasks.map((_,i)=>i).filter(i=>i!==r.task)}
+r.task=shuffle(choices)[0];r.used.push(r.cat+':'+r.task)
+}
+function celebrate(message){const fx=document.querySelector('#fx');fx.innerHTML=Array.from({length:36},(_,i)=>'<i style="--x:'+Math.random()*100+'%;--c:'+['#ffbf65','#c7a2ff','#ff8caf','#99e6b6'][i%4]+';--d:'+(1+Math.random()*1.5)+'s;--r:'+Math.random()*360+'deg"></i>').join('');const old=document.querySelector('.toast');if(old)old.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=message;document.body.append(t);setTimeout(()=>t.remove(),1900);setTimeout(()=>fx.innerHTML='',2600)}
+function reset(){if(state.stage===6||confirm('Rozpocząć nową grę? Obecny wynik zostanie usunięty.')){state=fresh();save();render();window.scrollTo(0,0)}}
+let busy=false;
+app.addEventListener("click",async e=>{
+const b=e.target.closest('button[data-act]');if(!b||busy)return;const act=b.dataset.act,r=state.rounds[state.stage];
+if(act==='start'){state.started=true}
+else if(act==='reset'){reset();return}
+else if(act==='share'){const msg='🍻 Pub Crawl — Sibling Edition! '+xp()+' / '+max+' XP, '+completed()+'/6 misji. Legendarna noc!';try{if(navigator.share){await navigator.share({title:"Pub Crawl",text:msg})}else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(msg);celebrate("Wynik skopiowany!")}else{prompt("Skopiuj wynik:",msg)}}catch(err){if(err.name!=="AbortError")prompt("Skopiuj wynik:",msg)}return}
+else if(!r)return;
+else if(act==='draw'||act==='reroll'){if(r.status!==null)return;busy=true;b.disabled=true;const el=document.querySelector('#mystery')||document.querySelector('#challenge');if(el)el.classList.add('rolling');await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?10:500));draw(r,act==='reroll');busy=false}
+else if(act==='done'&&r.status===null&&r.task!==null){r.status='done';celebrate('+'+weights[state.stage]+' XP!')}
+else if(act==='skip'&&r.status===null){r.status='skip'}
+else if(act==='bonus'&&r.status!==null&&r.bonus===null){const available=bonuses.map((_,i)=>i).filter(i=>!state.usedBonuses.includes(i));r.bonus=shuffle(available)[0];state.usedBonuses.push(r.bonus)}
+else if(act==='bonusDone'&&r.bonus!==null&&r.bonusStatus===null){r.bonusStatus='done';celebrate('+10 XP!')}
+else if(act==='bonusSkip'&&r.bonusStatus===null){r.bonusStatus='skip'}
+else if(act==='next'&&r.status!==null){if(r.bonusStatus===null)r.bonusStatus='skip';state.stage++;window.scrollTo(0,0);if(state.stage===6)celebrate('🏆 Trasa ukończona!')}
+save();render();
+});restart.addEventListener('click',()=>{if(!busy)reset()});render();
+</script></body></html>
